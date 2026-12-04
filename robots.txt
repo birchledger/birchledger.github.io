@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://birchledger.github.io/sitemap.xml
