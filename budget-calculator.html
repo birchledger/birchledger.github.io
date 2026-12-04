@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50/30/20 Budget Calculator — Free Monthly Budget Planner</title><meta name="description" content="Free 50/30/20 budget calculator: enter your take-home pay and see how much to spend on needs, wants and savings each month.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a class="brand" href="index.html">Birch Ledger</a><nav><a href="index.html">Calculators</a><a href="budget-calculator.html" aria-current=page>Budget</a><a href="etsy-fee-calculator.html">Etsy fees</a><a href="freelance-tax-calculator.html">Freelance tax</a><a href="rental-property-calculator.html">Rental</a></nav></header>
+<main><h1>50/30/20 budget calculator</h1><p class="lede">Enter your monthly take-home pay. See how much the 50/30/20 rule gives to needs, wants and savings — then compare with what you actually spend.</p>
+<div class="calc"><div class="panel">
+<div class="field"><label for="inc">Monthly take-home pay</label><div class="inp"><span>$</span><input id="inc" type="number" inputmode="decimal" step="any" value="4000"></div></div>
+<div class="field"><label for="needs">What you spend on needs now</label><div class="inp"><span>$</span><input id="needs" type="number" inputmode="decimal" step="any" value="2300"></div><small>Rent, utilities, groceries, insurance, minimum debt payments</small></div>
+<div class="field"><label for="wants">What you spend on wants now</label><div class="inp"><span>$</span><input id="wants" type="number" inputmode="decimal" step="any" value="900"></div><small>Dining out, shopping, subscriptions, entertainment</small></div>
+<div class="field"><label for="rule">Split</label><div class="inp"><select id="rule"><option value="50,30,20">50 / 30 / 20 (classic)</option><option value="60,20,20">60 / 20 / 20 (high cost of living)</option><option value="70,20,10">70 / 20 / 10</option><option value="40,30,30">40 / 30 / 30 (aggressive saving)</option></select></div></div>
+</div><div class="panel"><div>You can save each month</div><div class="big" id="save">$0</div><div id="saveNote" style="color:var(--mute)"></div>
+<div class="bar"><i id="b1" style="background:var(--acc)"></i><i id="b2" style="background:#c9a227"></i><i id="b3" style="background:#7aa7d8"></i></div>
+<table class="rows"><tr><td></td><td style="text-align:right;color:var(--mute)">Target / Actual</td></tr><tr><td>Needs</td><td id="rN"></td></tr><tr><td>Wants</td><td id="rW"></td></tr><tr><td>Savings &amp; debt payoff</td><td id="rS"></td></tr><tr class="tot"><td>Yearly savings at this pace</td><td id="yr"></td></tr></table>
+<div class="cta"><b>Track it all year</b>The 2027 Budget Planner spreadsheet does this every month automatically — budget vs actual for 30 categories, savings rate and charts. Excel &amp; Google Sheets.<br><a href="https://payhip.com/b/G8rLa">See the template →</a></div>
+</div></div>
+<h2>Questions</h2><div class="faq"><details><summary>What is the 50/30/20 rule?</summary><p>A simple budgeting guideline: 50% of take-home pay goes to needs, 30% to wants and 20% to savings and extra debt payments.</p></details><details><summary>Should I use gross or take-home pay?</summary><p>Take-home pay — what actually lands in your account after tax and deductions.</p></details><details><summary>What if my needs are more than 50%?</summary><p>That's common where housing is expensive. Try the 60/20/20 split, and look at the biggest need (usually housing or transport) first.</p></details></div></main>
+<footer>Free calculators by Birch Ledger. Estimates only — not financial, tax or legal advice. Figures stay in your browser; nothing is sent anywhere.
+· <a href="https://payhip.com/BirchLedger">Templates shop</a></footer>
+<script>{const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0,usd=v=>(v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=v=>(isFinite(v)?(v*100).toFixed(1):'0.0')+'%';
+function calc(){const inc=n('inc'),[a,b,c]=$('rule').value.split(',').map(Number),tN=inc*a/100,tW=inc*b/100,tS=inc*c/100,aN=n('needs'),aW=n('wants'),aS=inc-aN-aW;
+$('save').textContent=usd(aS);$('save').classList.toggle('neg',aS<0);$('saveNote').textContent=aS>=tS?'On target — '+pct(inc?aS/inc:0)+' savings rate':'Target is '+usd(tS)+' ('+c+'%). Gap: '+usd(tS-aS);
+$('rN').textContent=usd(tN)+' / '+usd(aN);$('rW').textContent=usd(tW)+' / '+usd(aW);$('rS').textContent=usd(tS)+' / '+usd(aS);$('yr').textContent=usd(aS*12);
+const t=Math.max(inc,aN+aW+Math.max(aS,0))||1;$('b1').style.width=(aN/t*100)+'%';$('b2').style.width=(aW/t*100)+'%';$('b3').style.width=(Math.max(aS,0)/t*100)+'%';}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();}</script></body></html>
